@@ -1,0 +1,10 @@
+{
+  "name": "Kleine Schritte – große Erinnerungen",
+  "short_name": "Kleine Schritte",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#1f5a50",
+  "icons": []
+}

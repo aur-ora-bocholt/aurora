@@ -1,0 +1,10 @@
+{
+  "name": "TEST – Kleine Schritte",
+  "short_name": "TEST Schritte",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#b3261e",
+  "icons": []
+}
