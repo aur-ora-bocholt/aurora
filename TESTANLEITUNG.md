@@ -1,6 +1,6 @@
 # Praxistest Aur•ora (Testversion 0.17.1 (ohne Postfach)) – nur erfundene Daten
 
-Testadresse: https://BENUTZERNAME.codeberg.page/test/   (roter Balken „TESTVERSION“)
+Testadresse: https://BENUTZERNAME.github.io/aurora/test/   (roter Balken „TESTVERSION“)
 Die Testversion hat einen eigenen Speicher und ist von der echten Version getrennt.
 
 ## Vorbereitung
