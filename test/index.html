@@ -141,6 +141,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--primary); o
 .stickybar { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--bg) 25%); padding: 18px 0 6px; display: flex; flex-direction: column; }
 .already { margin-top: 12px; }
 .bottom { margin-top: 24px; }
+.topnav { position: sticky; top: var(--navtop, 0px); z-index: 50; display: flex; gap: 10px; padding: 10px 0; margin: 4px 0 6px; background: var(--bg, #fbfaf7); }
+.btn.navbtn { flex: 1; margin: 0; min-height: 56px; font-size: 1.05rem; border-radius: 16px; }
+.btn.navbtn.home { background: var(--primary); color: var(--primary-ink); }
 .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
 .tab { font: inherit; font-size: .95rem; white-space: nowrap; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
 .tab.sel { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -1453,7 +1456,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function () {
   'use strict';
   var KS = window.KS, CAT = window.KS_CATALOG, I = window.KS_I18N;
-  var APP_VERSION = '0.18.2';
+  var APP_VERSION = '0.19.0';
   var root = document.getElementById('app');
   var S = { mode: null, P: null, F: null, view: null };
 
@@ -1493,7 +1496,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, ms || 2600);
   }
   function guard(fn) { return function () { var a = arguments, self = this; Promise.resolve().then(function () { return fn.apply(self, a); }).catch(function (e) { console.error(e); toast('Fehler: ' + (e && e.message || e), 5000); }); }; }
-  function show(fn, args) {
+  /* Verlauf für den Zurück-Knopf oben (nur Ansichten desselben Bereichs) */
+  S.hist = [];
+  function show(fn, args, noHist) {
+    if (!noHist && S.view && S.view[0] !== fn) { S.hist.push([S.view[0], S.view[1], S.mode]); if (S.hist.length > 40) S.hist.shift(); }
+    if (fn === viewHome || fn === viewDash) S.hist = [];
     S.view = [fn, args || []];
     var out = fn.apply(null, args || []);
     Promise.resolve(out).then(function (node) {
@@ -1503,7 +1510,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var f = root.querySelector('[data-focus]'); if (f) f.focus();
     }).catch(function (e) { console.error(e); toast('Fehler: ' + e.message, 5000); });
   }
-  function rerender() { if (S.view) show(S.view[0], S.view[1]); }
+  function rerender() { if (S.view) show(S.view[0], S.view[1], true); }
+  function goBack(home) {
+    while (S.hist.length) { var v = S.hist.pop(); if (v[2] === S.mode && v[0] !== S.view[0]) return show(v[0], v[1], true); }
+    show(home, [], true);
+  }
+  /* Große Navigation oben: einen Schritt zurück oder zur Startseite */
+  function topNav(backLabel, homeLabel, home, opts) {
+    return h('nav', { class: 'topnav' },
+      btn(['⬅️ ', backLabel], opts.back || function () { goBack(home); }, 'navbtn'),
+      btn(['🏠 ', homeLabel], function () { show(home); }, 'navbtn home'));
+  }
   function copyText(text, okMsg) {
     function fallback() { var ta = h('textarea', { class: 'offscreen' }); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('Bitte manuell kopieren.'); } ta.remove(); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback); else fallback();
@@ -1687,6 +1704,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       h('div', { class: 'toprow' }, logo(true), h('div', { class: 'who' }, h('strong', null, S.P.cfg.name), am !== null ? h('span', null, I.ageText(L(), am)) : null),
         langs.length > 1 ? h('button', { type: 'button', class: 'langbtn', 'aria-label': tt('language'), onclick: function () { show(viewLang); } }, '🌐 ', I.LANG_NAMES[L()]) : null),
       S.P.preview ? h('div', { class: 'banner' }, 'Testansicht der Familien-App – Änderungen werden nicht gespeichert. ', h('a', { href: '#', onclick: function (e) { e.preventDefault(); S.mode = 'staff'; S.P = null; show(viewSlot, [S.F.cur, 'info']); } }, 'Zurück zum Fachkraftbereich')) : null,
+      opts.noBack ? null : topNav(tt('back'), tt('home'), viewHome, opts),
       title ? h('h1', null, title) : null);
     return h('main', { class: 'wrap', lang: I.LANG_HTML[L()] }, head, body,
       opts.noBack ? null : h('nav', { class: 'bottom' }, btn('← ' + (opts.backLabel || tt('home')), opts.back || function () { show(viewHome); }, 'ghost')));
@@ -2276,7 +2294,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setDocLang('de');
     return h('main', { class: 'wrap staff', lang: 'de' },
       h('header', { class: 'top' }, h('div', { class: 'toprow' }, logo(true), h('div', { class: 'who' }, h('strong', null, 'Fachkraftbereich'), h('span', null, S.F.st.tp || 'Kindertagespflege')),
-        btn('🔒 Sperren', function () { S.F = null; S.mode = null; show(viewStaffEntry); }, 'small ghost')), title ? h('h1', null, title) : null),
+        btn('🔒 Sperren', function () { S.F = null; S.mode = null; show(viewStaffEntry); }, 'small ghost')),
+        opts.noBack ? null : topNav('Zurück', 'Übersicht', viewDash, opts), title ? h('h1', null, title) : null),
       body, opts.noBack ? null : h('nav', { class: 'bottom' }, btn('← ' + (opts.backLabel || 'Übersicht'), opts.back || function () { show(viewDash); }, 'ghost')));
   }
   function viewStaffEntry() {
@@ -3041,7 +3060,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.addEventListener('hashchange', function () { var tok = KS.tokenFromText(decodeURIComponent(location.hash || '')); if (tok) show(viewSetup, [tok]); else if (/fachkraft|^#fk$/i.test(location.hash)) show(viewStaffEntry); });
   if (!window.crypto || !window.crypto.subtle) { root.textContent = 'Dieser Browser unterstützt die nötige Verschlüsselung nicht. Bitte aktualisiere deinen Browser (iPhone: iOS 15 oder neuer).'; return; }
   if (window.KS_TEST) { var tb = document.createElement('div'); tb.textContent = 'TESTVERSION – nur erfundene Testdaten eingeben'; tb.setAttribute('role', 'note');
-    tb.style.cssText = 'position:sticky;top:0;z-index:999;background:#b3261e;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;padding:6px 10px'; document.body.insertBefore(tb, document.body.firstChild); }
+    tb.style.cssText = 'position:sticky;top:0;z-index:999;background:#b3261e;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;padding:6px 10px'; document.body.insertBefore(tb, document.body.firstChild); document.documentElement.style.setProperty('--navtop', '33px'); }
   boot();
   window.KS_APP = { S: S, show: show, views: { viewDash: viewDash, viewHome: viewHome } }; // für Tests
   /* Schnittstelle für Zusatzmodule (z. B. doku.js) */
