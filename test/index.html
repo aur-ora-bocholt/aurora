@@ -82,6 +82,23 @@ a { color: var(--primary); }
 .tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: var(--radius); padding: 16px; min-height: 120px; font: inherit; cursor: pointer; }
 .tile strong { font-size: 1.05rem; }
 .tile span:last-child { color: var(--muted); font-size: .95rem; }
+.tile.wide { grid-column: 1 / -1; min-height: 96px; }
+@media (max-width: 420px) { .tiles.duo { grid-template-columns: 1fr 1fr; gap: 10px; } .tiles.duo .tile { padding: 13px; min-height: 0; } .tiles.duo .tile strong { font-size: .98rem; hyphens: auto; } .tiles.duo .tile span:last-child { font-size: .86rem; } }
+.tile.attention { border-color: var(--primary); }
+.tile .ticon, .hero .ticon { font-size: 1.6rem; line-height: 1; }
+.hsec { margin-top: 26px; }
+.hsec h2, .codecard h2 { display: flex; align-items: center; gap: 10px; }
+.secicon { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; background: #eef4f1; font-size: 1.2rem; }
+.codecard { margin: 22px 0; padding: 18px; border-radius: var(--radius); background: #eef4f1; border: 2px solid #cfe1da; }
+.codecard h2 { margin-top: 0; }
+.codecard .secicon { background: #fff; }
+.hero { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; margin: 22px 0 4px; padding: 22px 20px; border: none; border-radius: var(--radius); background: var(--primary); color: var(--primary-ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 6px 20px rgba(31, 90, 80, .25); }
+.hero strong { font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+.hero span:last-child { opacity: .9; }
+.hero .badge { background: #fff; color: var(--primary); }
+.hero:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn.pill { border-radius: 999px; min-height: 44px; padding: 8px 16px; font-size: .95rem; }
 .ticon { font-size: 1.6rem; }
 .menu { display: flex; flex-direction: column; }
 .menu-item { justify-content: space-between; width: 100%; border-color: var(--line); color: var(--ink); text-align: left; margin: 5px 0; }
@@ -672,7 +689,7 @@ canvas.qr{width:min(86vw,420px);height:auto;image-rendering:pixelated;background
     contObs: ['Beobachtung fortsetzen', 'Vazhdo vëzhgimin', 'Continue observation', 'Continuar observação', 'Kontynuuj obserwację'],
     memory: ['Eine besondere Erinnerung festhalten', 'Ruaj një kujtim të veçantë', 'Write down a special memory', 'Guardar uma lembrança especial', 'Zapisz szczególne wspomnienie'],
     quote: ['Aus dem Kindermund', 'Nga goja e fëmijës', 'Things my child said', 'Da boca da criança', 'Z ust dziecka'],
-    message: ['Das möchte ich dir mitteilen', 'Dua të të them diçka', 'Something I want to tell you', 'O que eu quero te dizer', 'To chcę ci przekazać'],
+    message: ['Nachricht an Aur•ora Kindertagespflege', 'Mesazh për Aur•ora Kindertagespflege', 'Message to Aur•ora childcare', 'Mensagem para a Aur•ora Kindertagespflege', 'Wiadomość do Aur•ora Kindertagespflege'],
     readCare: ['Beobachtungen aus der Kindertagespflege lesen', 'Lexo vëzhgimet e edukatores', 'Read observations from childcare', 'Ler as observações da creche domiciliar', 'Czytaj obserwacje z opieki dziennej'],
     enterCode: ['Code eingeben', 'Fut kodin', 'Enter code', 'Digitar código', 'Wpisz kod'],
     makeCode: ['Speichercode erstellen', 'Krijo kodin e ruajtjes', 'Create save code', 'Criar código de salvamento', 'Utwórz kod zapisu'],
@@ -680,6 +697,21 @@ canvas.qr{width:min(86vw,420px);height:auto;image-rendering:pixelated;background
     howTo: ['So funktioniert die App', 'Si funksionon aplikacioni', 'How the app works', 'Como o aplicativo funciona', 'Jak działa aplikacja'],
     privacy: ['Datenschutz', 'Mbrojtja e të dhënave', 'Privacy', 'Privacidade', 'Ochrona danych'],
     deviceData: ['Daten auf diesem Gerät', 'Të dhënat në këtë pajisje', 'Data on this device', 'Dados neste aparelho', 'Dane na tym urządzeniu'],
+    secCode: ['Speichercode eingeben', 'Fut kodin e ruajtjes', 'Enter save code', 'Digitar código de salvamento', 'Wpisz kod zapisu'],
+    secCodeD: ['Code eingeben und dort weitermachen, wo du aufgehört hast.', 'Fut kodin dhe vazhdo aty ku e le.', 'Enter your code and continue where you left off.', 'Digite o código e continue de onde parou.', 'Wpisz kod i kontynuuj tam, gdzie skończyłeś/-aś.'],
+    secObs: ['Beobachten', 'Vëzhgo', 'Observe', 'Observar', 'Obserwuj'],
+    secMem: ['Erinnerungen festhalten', 'Ruaj kujtimet', 'Keep memories', 'Guardar lembranças', 'Zachowaj wspomnienia'],
+    secManage: ['Speichern und verwalten', 'Ruaj dhe menaxho', 'Save and manage', 'Salvar e gerenciar', 'Zapisz i zarządzaj'],
+    secHelp: ['Hilfe und Datenschutz', 'Ndihmë dhe mbrojtja e të dhënave', 'Help and privacy', 'Ajuda e privacidade', 'Pomoc i ochrona danych'],
+    dNew: ['Ein neues Fragenpaket zu deinem Kind beginnen.', 'Fillo një paketë të re pyetjesh për fëmijën tënd.', 'Start a new set of questions about your child.', 'Comece um novo pacote de perguntas sobre seu filho.', 'Rozpocznij nowy zestaw pytań o twoje dziecko.'],
+    dCont: ['Ein angefangenes Fragenpaket weiter beantworten.', 'Vazhdo një paketë pyetjesh që e ke filluar.', 'Keep answering a set you already started.', 'Continue um pacote que você já começou.', 'Kontynuuj rozpoczęty zestaw pytań.'],
+    dMem: ['Ein Moment, den ihr nicht vergessen wollt.', 'Një moment që nuk doni ta harroni.', 'A moment you don’t want to forget.', 'Um momento que vocês não querem esquecer.', 'Chwila, której nie chcecie zapomnieć.'],
+    dQuote: ['Lustige oder besondere Sätze deines Kindes.', 'Fjali qesharake ose të veçanta të fëmijës tënd.', 'Funny or special things your child said.', 'Frases engraçadas ou especiais do seu filho.', 'Zabawne lub wyjątkowe zdania twojego dziecka.'],
+    dMsg: ['Etwas, das du mir mitteilen möchtest.', 'Diçka që dëshiron të më tregosh.', 'Something you would like to tell me.', 'Algo que você quer me contar.', 'Coś, co chcesz mi przekazać.'],
+    dRead: ['Was ich in der Kindertagespflege beobachtet habe.', 'Çfarë kam vëzhguar në kujdesin ditor.', 'What I have observed in childcare.', 'O que observei na creche domiciliar.', 'Co zaobserwowałam w opiece dziennej.'],
+    dMake: ['Deine Einträge sichern und an mich schicken.', 'Ruaj shënimet e tua dhe m’i dërgo mua.', 'Save your entries and send them to me.', 'Salve suas anotações e envie para mim.', 'Zapisz swoje wpisy i wyślij je do mnie.'],
+    dMy: ['Alles ansehen, was du eingetragen hast, und Fehler korrigieren.', 'Shiko gjithçka që ke shënuar dhe korrigjo gabimet.', 'See everything you have entered and fix mistakes.', 'Veja tudo o que você anotou e corrija erros.', 'Zobacz wszystko, co wpisałeś/-aś, i popraw błędy.'],
+    impUpd: ['Fertig! Vorhandene Einträge wurden aktualisiert.', 'Gati! Shënimet ekzistuese u përditësuan.', 'Done! Existing entries were updated.', 'Pronto! As anotações existentes foram atualizadas.', 'Gotowe! Istniejące wpisy zostały zaktualizowane.'],
     lock: ['App sperren', 'Kyç aplikacionin', 'Lock app', 'Bloquear o aplicativo', 'Zablokuj aplikację'],
     unsaved: ['Noch nicht als Code gespeichert: {n}', 'Ende pa u ruajtur si kod: {n}', 'Not yet saved as a code: {n}', 'Ainda não salvo como código: {n}', 'Jeszcze nie zapisane jako kod: {n}'],
     ageNow: ['Alter heute', 'Mosha sot', 'Age today', 'Idade hoje', 'Wiek dziś'],
@@ -1612,13 +1644,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var ta = h('textarea', { rows: 4, 'data-focus': true, placeholder: 'KSF1…', 'aria-label': t('setupPaste') });
       return h('main', { class: 'wrap' }, h('header', { class: 'top center' }, logo(), h('h1', null, t('appTitle')), h('p', { class: 'sub' }, t('appSub'))),
         card(h('h2', null, t('welcome')), h('p', null, t('setupLink')), ta, err ? h('p', { class: 'err' }, err) : null,
-          btn(t('open'), function () { var v = KS.tokenFromText(ta.value); if (!v) return show(viewSetup, ['', t('tokenErr')]); show(viewSetup, [v]); }, 'primary big'),
+          btn(t('open'), function () { if (/^\s*#?(fachkraft|fk)\s*$/i.test(ta.value)) return show(viewStaffEntry); var v = KS.tokenFromText(ta.value); if (!v) return show(viewSetup, ['', t('tokenErr')]); show(viewSetup, [v]); }, 'primary big'),
           window.KS_QR && navigator.mediaDevices ? btn(t('scanLinkQR'), function () {
             show(viewScanQR, [function (code) { var v = KS.tokenFromText(code); show(viewSetup, v ? [v] : ['', t('tokenErr')]); },
               function (body) { return h('main', { class: 'wrap' }, h('header', { class: 'top center' }, logo(), h('h1', null, t('appTitle'))), card(body)); },
               function () { show(viewSetup, ['']); }, t]);
           }, 'big') : null),
-        h('p', { class: 'center small' }, h('a', { href: '#', onclick: function (ev) { ev.preventDefault(); show(viewStaffEntry); } }, 'Bereich für die Tagespflegeperson')));
+        null);
     }
     if (hint.kind === 'o') { setTimeout(guard(function () { return finishSetup(tok, '', lang); }), 0); return h('main', { class: 'wrap' }, h('p', { class: 'center' }, t('working'))); }
     var inp = h('input', { type: hint.kind === 'p' ? 'password' : 'text', autocomplete: 'off', autocapitalize: hint.kind === 'c' ? 'characters' : 'words', 'data-focus': true });
@@ -1673,21 +1705,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var tiles = h('div', { class: 'tiles' },
       tile('✍️', tt('t1'), tt('t1d'), function () { show(viewText, ['mem']); }),
       tile('🧩', tt('t2'), tt('t2d'), function () { startSession(true); }),
-      tile('📚', tt('t3'), tt('t3d'), function () { startSession(false); }),
-      tile('↩️', tt('t4'), tt('t4d'), function () { continueSession(); }));
-    var list = h('div', { class: 'menu' },
-      btn(tt('newObs'), function () { startSession(false); }, 'menu-item'),
-      btn(tt('contObs'), continueSession, 'menu-item'),
-      btn(tt('memory'), function () { show(viewText, ['mem']); }, 'menu-item'),
-      btn(tt('quote'), function () { show(viewText, ['quote']); }, 'menu-item'),
-      btn(tt('message'), function () { show(viewText, ['msg']); }, 'menu-item'),
-      btn([tt('readCare'), careCount ? h('span', { class: 'badge' }, careCount) : null], function () { show(viewCare); }, 'menu-item'),
-      btn(tt('makeCode'), function () { show(viewMakeCode, [false]); }, 'menu-item' + (unsaved ? ' attention' : '')),
-      btn(tt('enterCode'), function () { show(viewEnterCode); }, 'menu-item'),
-      btn(tt('myEntries'), function () { show(viewMyEntries); }, 'menu-item'),
-      btn(tt('howTo'), function () { show(viewHow); }, 'menu-item'),
-      btn(tt('privacy'), function () { show(viewPrivacy); }, 'menu-item'),
-      btn(tt('deviceData'), function () { show(viewDevice); }, 'menu-item'));
+      tile('📚', tt('t3'), tt('t3d'), function () { startSession(false); }, 'wide'));
+    function sec(icon, title, body) { return h('section', { class: 'hsec' }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, icon), title), body); }
     return parentFrame(null, h('div', null,
       h('p', { class: 'lead' }, tt('hello'), ' ', tt('appSub')),
       a2hsCard(), remindBox(),
@@ -1695,7 +1714,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       unsaved && !autoOn() ? (function () { var out = h('div'); return h('div', { class: 'card inner notice' }, h('p', null, tt('unsaved', { n: unsaved })),
         h('div', { class: 'row' }, copyCodeBtn(out, 'primary')), out); })() : null,
       h('h2', null, tt('timeQ')), tiles, h('p', { class: 'hint' }, tt('timeNote')),
-      h('h2', null, tt('more')), list,
+      h('section', { class: 'codecard' }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, '🔑'), tt('secCode')), h('p', null, tt('secCodeD')),
+        btn(tt('enterCode'), function () { show(viewEnterCode); }, 'primary')),
+      h('button', { type: 'button', class: 'hero', onclick: guard(function () { show(viewCare); }) },
+        h('span', { class: 'ticon', 'aria-hidden': 'true' }, '📖'), h('strong', null, tt('readCare'), careCount ? h('span', { class: 'badge' }, careCount) : null), h('span', null, tt('dRead'))),
+      sec('🔎', tt('secObs'), h('div', { class: 'tiles duo' },
+        tile('🌱', tt('newObs'), tt('dNew'), function () { startSession(false); }),
+        tile('↪️', tt('contObs'), tt('dCont'), continueSession))),
+      sec('💛', tt('secMem'), h('div', { class: 'tiles duo' },
+        tile('⭐', tt('memory'), tt('dMem'), function () { show(viewText, ['mem']); }, 'wide'),
+        tile('💬', tt('quote'), tt('dQuote'), function () { show(viewText, ['quote']); }),
+        tile('✉️', tt('message'), tt('dMsg'), function () { show(viewText, ['msg']); }))),
+      sec('🗂️', tt('secManage'), h('div', { class: 'tiles duo' },
+        tile('📋', tt('makeCode'), tt('dMake'), function () { show(viewMakeCode, [false]); }, unsaved ? 'attention' : ''),
+        tile('✏️', tt('myEntries'), tt('dMy'), function () { show(viewMyEntries); }))),
+      sec('❓', tt('secHelp'), h('div', { class: 'pills' },
+        btn(tt('howTo'), function () { show(viewHow); }, 'pill'),
+        btn(tt('privacy'), function () { show(viewPrivacy); }, 'pill'),
+        btn(tt('deviceData'), function () { show(viewDevice); }, 'pill'))),
       h('p', { class: 'motto' }, tt('motto'))), { noBack: true });
   }
   /* Home-Bildschirm: Safari löscht Website-Daten nach 7 Tagen ohne Nutzung, außer bei Apps auf dem Home-Bildschirm. */
@@ -1725,7 +1761,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var days = oldDraftDays(); if (!days) return null;
     return h('div', { class: 'card inner notice' }, h('p', null, tt('remindOld', { d: days })), btn(tt('handOver'), function () { show(viewMakeCode, [false]); }, 'primary'));
   }
-  function tile(icon, title, desc, fn) { return h('button', { type: 'button', class: 'tile', onclick: guard(fn) }, h('span', { class: 'ticon', 'aria-hidden': 'true' }, icon), h('strong', null, title), h('span', null, desc)); }
+  function tile(icon, title, desc, fn, extra) { return h('button', { type: 'button', class: 'tile' + (extra ? ' ' + extra : ''), onclick: guard(fn) }, h('span', { class: 'ticon', 'aria-hidden': 'true' }, icon), h('strong', null, title), h('span', null, desc)); }
 
   /* --- Anleitung / Datenschutz / Gerät --- */
   function viewHow(first) {
@@ -2153,14 +2189,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       else bad++;
     }
     var older = P.data.lastImportAt && res.payload.at < P.data.lastImportAt;
+    var before = KS.currentEntries(P.data.revs).length;
     var n = KS.mergeRevs(P.data.revs, acc);
+    var added = KS.currentEntries(P.data.revs).length - before;
     if (!older) P.data.lastImportAt = res.payload.at;
     if (!P.data.active) { // Befragung wiederherstellen
       var la = entries(P.data, function (r) { return r.s === 'E' && (r.k === 'ans' || r.k === 'pk') && r.ss; }).pop();
       if (la) P.data.active = { ss: la.cur.ss, ag: la.cur.ag, d: la.cur.d };
     }
     await parentSave();
-    var out = [[n ? 'ok' : '', n ? tt('impOk', { n: n }) : tt('impNone')]];
+    var out = [[n ? 'ok' : '', added > 0 ? tt('impOk', { n: added }) : n ? tt('impUpd') : tt('impNone')]];
     if (older) out.push(['hint', tt('impOlder')]);
     if (bad) out.push(['err', tt('err_sig', { n: bad })]);
     return out;
@@ -2246,7 +2284,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var box = LS.get(FKEY);
     var pw = h('input', { type: 'password', autocomplete: 'current-password', 'data-focus': true });
     var err = h('p', { class: 'err' });
-    var landing = h('header', { class: 'top center' }, logo(), h('h1', null, I.t('de', 'appTitle')), h('p', { class: 'sub' }, 'Bereich für die Tagespflegeperson'));
+    var landing = h('header', { class: 'top center' }, logo(), h('h1', null, I.t('de', 'appTitle')), h('p', { class: 'sub' }, 'Bereich für die Tagespflegeperson'),
+      isIOS() && !isStandalone() ? h('p', { class: 'notice' }, '⚠️ Du bist gerade in Safari, nicht in der App auf dem Home-Bildschirm. Safari und die Home-Bildschirm-App haben getrennte Speicher, und Safari löscht Daten nach 7 Tagen ohne Nutzung. Bitte nutze deinen Fachkraftbereich nur über das App-Symbol.') : null);
     if (!box) {
       var pw2 = h('input', { type: 'password', autocomplete: 'new-password' }), tp = h('input', { type: 'text', value: 'Kindertagespflege' });
       var demo = h('input', { type: 'checkbox', checked: true });
@@ -2517,7 +2556,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var res = await KS.readCode(text, { famRaw: KS.unb64u(sl.famKey), keyId: sl.cfg.keyId, kid: sl.cfg.kid, slot: sl.slot, retired: sl.retired.map(function (x) { return x.keyId; }) });
     if (res.error) {
       var other = res.error === 'otherChild' ? await whichSlot(text) : null;
-      return { error: res.error, text: ({ corrupt: 'Der Code ist unvollständig, beschädigt oder wurde verändert.', otherChild: 'Dieser Code gehört nicht zu diesem Platz.' + (other ? ' Er passt zu Platz ' + other + '.' : ''), oldFamily: 'Dieser Code stammt von einer früheren Familie dieses Platzes und wird nicht übernommen.', newer: 'Der Code stammt aus einer neueren App-Version.' })[res.error] };
+      return { error: res.error, text: ({ corrupt: 'Der Code ist unvollständig, beschädigt oder wurde verändert.', otherChild: 'Dieser Code gehört nicht zu diesem Platz.' + (other ? ' Er passt zu Platz ' + other + '.' : ' Er passt zu keinem Platz in diesem Fachkraftbereich. Mögliche Ursache: Das Kind wurde auf einem anderen Gerät angelegt – oder am iPhone in Safari statt in der Home-Bildschirm-App (getrennte Speicher). Bitte den Zugangslink aus genau diesem Fachkraftbereich an die Familie schicken.'), oldFamily: 'Dieser Code stammt von einer früheren Familie dieses Platzes und wird nicht übernommen.', newer: 'Der Code stammt aus einer neueren App-Version.' })[res.error] };
     }
     if (res.payload.from !== 'E') return { error: 'own', text: 'Das ist ein Code, den du selbst für die Eltern erstellt hast – kein Elterncode.' };
     var acc = [], bad = 0;
@@ -2820,12 +2859,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var qrLink = h('div');
           rc(linkOut, (sl.cfg.pwMode === 'c' && sl.cfg.code) ? h('div', { class: 'card inner' }, h('p', null, 'Zugangscode für die Eltern – auf Papier geben, nicht zusammen mit dem Link verschicken:'), h('p', { class: 'access-code' }, sl.cfg.code), btn('Neuen Zugangscode erzeugen', async function () { if (!confirm('Neuen Code erzeugen? Danach braucht die Familie einen neuen Link und den neuen Code. Bereits eingerichtete Geräte funktionieren weiter.')) return; sl.cfg.code = KS.makeAccessCode(); await staffSave(); rerender(); }, 'small ghost')) : null,
             field('Link', ta), h('div', { class: 'row' }, btn('Link kopieren', function () { copyText(r.link, 'Link kopiert'); }, 'primary'), navigator.share ? btn('Teilen', function () { navigator.share({ text: r.link }).catch(function () {}); }) : null),
-            h('details', null, h('summary', null, 'Nur den Zugangsschlüssel anzeigen'), tk, btn('Schlüssel kopieren', function () { copyText(r.token, 'Kopiert'); }, 'small')),
+            h('details', null, h('summary', null, 'Für Fortgeschrittene: Schlüssel ohne Internetadresse (falls der Link nicht funktioniert)'), tk, btn('Schlüssel kopieren', function () { copyText(r.token, 'Kopiert'); }, 'small')),
             btn('Link als QR-Code zeigen (Eltern fotografieren ihn mit der Handykamera)', function () { rc(qrLink, KS_QR.plainNode(r.link)); }), qrLink,
             !S.F.st.appUrl ? h('p', { class: 'notice' }, 'Tipp: Trage unter „Einstellungen“ die Internetadresse ein, unter der die App veröffentlicht ist. Sonst zeigt der Link auf diese Seite.') : null);
         }, 'primary'), linkOut),
       card(h('h2', null, 'Einwilligung widerrufen'),
-        h('p', null, 'Widerruft die Familie Teil A oder Teil B, wird Aurora für dieses Kind nicht mehr genutzt: Alle Einträge, Dokumentationsseiten und Fotos dieses Platzes werden auf diesem Gerät gelöscht, der Zugang der Familie wird gesperrt und im Postfach ausgetragen. Du dokumentierst danach wie bisher ohne App.'),
+        h('p', null, 'Widerruft die Familie Teil A oder Teil B, wird Aurora für dieses Kind nicht mehr genutzt: Alle Einträge, Dokumentationsseiten und Fotos dieses Platzes werden auf diesem Gerät gelöscht, der Zugang der Familie wird gesperrt. Du dokumentierst danach wie bisher ohne App.'),
         h('p', { class: 'hint' }, 'Was bis zum Widerruf entstanden ist, war rechtmäßig. Möchtest du vorher etwas ausdrucken (z. B. bereits fertige Seiten als PDF), mach das zuerst. Daten auf dem Handy der Eltern löschen die Eltern selbst („Daten auf diesem Gerät“).'),
         btn('Widerruf eintragen und Daten löschen', async function () {
           if (!confirm('Widerruf für Platz ' + sl.slot + ' eintragen? Alle Daten dieses Kindes werden auf diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.')) return;
@@ -2994,6 +3033,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var tok = KS.tokenFromText(hash);
     if (tok) return show(viewSetup, [tok]);
     if (/fachkraft|^#fk$/i.test(hash)) return show(viewStaffEntry);
+    if (LS.get(FKEY)) return show(viewStaffEntry); /* Gerät mit Fachkraftbereich öffnet direkt die Anmeldung */
     if (await parentStartFromStorage()) { show(viewHome); syncParent(); return; }
     show(viewSetup, ['']);
   }
