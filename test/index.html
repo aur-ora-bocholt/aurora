@@ -1488,7 +1488,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function () {
   'use strict';
   var KS = window.KS, CAT = window.KS_CATALOG, I = window.KS_I18N;
-  var APP_VERSION = '0.21.0';
+  var APP_VERSION = '0.21.1';
   var root = document.getElementById('app');
   var S = { mode: null, P: null, F: null, view: null };
 
@@ -1753,9 +1753,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var unsaved = Object.keys(book.draft).length;
     var careCount = entries(book, function (r) { return r.s === 'F' && r.rel && r.k !== 'pk'; }).length;
     var tiles = h('div', { class: 'tiles duo' },
-      tile('✍️', tt('t1'), tt('t1d'), function () { show(viewText, ['mem']); }),
-      tile('🧩', tt('t2'), tt('t2d'), function () { startSession(true); }),
-      tile('📚', tt('t3'), tt('t3d'), function () { startSession(false); }, 'wide'));
+      tile(mimg('hase-zeit', '✍️'), tt('t1'), tt('t1d'), function () { show(viewText, ['mem']); }),
+      tile(mimg('t2-fragenpaket', '🧩'), tt('t2'), tt('t2d'), function () { startSession(true); }),
+      tile(mimg('t3-mehr-zeit', '📚'), tt('t3'), tt('t3d'), function () { startSession(false); }, 'wide'));
     function sec(icon, title, body, cls) { return h('section', { class: 'hsec ' + (cls || '') }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, icon), title), body); }
     return parentFrame(null, h('div', null,
       h('p', { class: 'lead' }, tt('hello'), ' ', tt('appSub')),
@@ -1763,22 +1763,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       autoOn() && (unsentCount() || (book.outbox || []).length) ? sendBox() : null,
       unsaved && !autoOn() ? (function () { var out = h('div'); return h('div', { class: 'card inner notice' }, h('p', null, tt('unsaved', { n: unsaved })),
         h('div', { class: 'row' }, copyCodeBtn(out, 'primary')), out); })() : null,
-      h('section', { class: 'hsec c-time' }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, mimg('hase-zeit', '⏱️')), tt('timeQ')), tiles), h('p', { class: 'hint' }, tt('timeNote')),
+      h('section', { class: 'hsec c-time' }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, '⏱️'), tt('timeQ')), tiles), h('p', { class: 'hint' }, tt('timeNote')),
       h('section', { class: 'codecard' }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, mimg('wolf-code', '🔑')), tt('secCode')), h('p', null, tt('secCodeD')),
         btn(tt('enterCode'), function () { show(viewEnterCode); }, 'primary')),
       h('button', { type: 'button', class: 'hero', onclick: guard(function () { show(viewCare); }) },
         (window.KS_IMG || {})['alle-buch'] ? h('span', { class: 'heroimg' }, mimg('alle-buch', null, 'heromascot')) : h('span', { class: 'ticon', 'aria-hidden': 'true' }, '📖'), h('strong', null, tt('readCare'), careCount ? h('span', { class: 'badge' }, careCount) : null), h('span', null, tt('dRead'))),
-      sec(mimg('baer', '🔎'), tt('secObs'), h('div', { class: 'tiles duo' },
-        tile('🌱', tt('newObs'), tt('dNew'), function () { startSession(false); }),
-        tile('↪️', tt('contObs'), tt('dCont'), continueSession)), 'c-obs'),
+      sec('🔍', tt('secObs'), h('div', { class: 'tiles duo' },
+        tile(mimg('baer', '🌱'), tt('newObs'), tt('dNew'), function () { startSession(false); }),
+        tile(mimg('baer-spuren', '↪️'), tt('contObs'), tt('dCont'), continueSession)), 'c-obs'),
       sec('💛', tt('secMem'), h('div', { class: 'tiles duo' },
         tile(mimg('fuchs-erinnerung', '⭐'), tt('memory'), tt('dMem'), function () { show(viewText, ['mem']); }),
         tile(mimg('fuchs-kindermund', '💬'), tt('quote'), tt('dQuote'), function () { show(viewText, ['quote']); }),
         tile(mimg('hase-freude', '😊'), tt('likeTile', { name: S.P.cfg.name }), tt('dLike'), function () { show(viewText, ['lk']); }),
         tile(mimg('vogel', '✉️'), tt('message'), tt('dMsg'), function () { show(viewText, ['msg']); })), 'c-mem'),
-      sec(mimg('eichhoernchen', '🗂️'), tt('secManage'), h('div', { class: 'tiles duo' },
-        tile('📋', tt('makeCode'), tt('dMake'), function () { show(viewMakeCode, [false]); }, unsaved ? 'attention' : ''),
-        tile('✏️', tt('myEntries'), tt('dMy'), function () { show(viewMyEntries); })), 'c-man'),
+      sec('🗂️', tt('secManage'), h('div', { class: 'tiles duo' },
+        tile(mimg('eichhoernchen', '📋'), tt('makeCode'), tt('dMake'), function () { show(viewMakeCode, [false]); }, unsaved ? 'attention' : ''),
+        tile(mimg('eichhoernchen-eintraege', '✏️'), tt('myEntries'), tt('dMy'), function () { show(viewMyEntries); })), 'c-man'),
       sec('❓', tt('secHelp'), h('div', { class: 'pills' },
         btn(tt('howTo'), function () { show(viewHow); }, 'pill'),
         btn(tt('privacy'), function () { show(viewPrivacy); }, 'pill'),
