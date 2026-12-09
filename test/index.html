@@ -1456,7 +1456,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function () {
   'use strict';
   var KS = window.KS, CAT = window.KS_CATALOG, I = window.KS_I18N;
-  var APP_VERSION = '0.19.2';
+  var APP_VERSION = '0.19.3';
   var root = document.getElementById('app');
   var S = { mode: null, P: null, F: null, view: null };
 
@@ -2834,14 +2834,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var pw = h('input', { type: 'text', value: c.pw || '', placeholder: 'nur bei „Eigenes Passwort“' });
     /* Aurora wird nur genutzt, wenn beide Einwilligungen schriftlich vorliegen (Teil A und Teil B). */
     /* Agathes Entscheidung 05./06.12.2026: kein Postfach mehr. Teil A hält nur den Übergabeweg fest. */
-    var aMsg = h('input', { type: 'checkbox', name: 'teilA', checked: !isNew ? true : null });
+    var aMsg = h('input', { type: 'checkbox', name: 'teilA', checked: !isNew ? true : null, disabled: !isNew ? true : null });
     var bBox = h('input', { type: 'checkbox', checked: !isNew && c.ki ? true : null, disabled: !isNew ? true : null });
     var cDate = h('input', { type: 'date', value: c.consentDate || '', max: today() });
     var consent = h('fieldset', { class: 'consent' }, h('legend', null, 'Unterschriebene Einwilligung der Eltern'),
       h('label', { class: 'check' }, aMsg, ' Teil A – Familien-App mit verschlüsseltem Speichercode per WhatsApp: Einwilligung liegt vor'),
       h('label', { class: 'check' }, bBox, ' Teil B – KI-Hilfe beim Formulieren: Einwilligung liegt vor'),
       field('Datum der Unterschrift', cDate),
-      h('p', { class: 'hint' }, isNew ? 'Ohne beide Einwilligungen bitte kein Kind anlegen. Du dokumentierst dann wie bisher, ohne App und ohne KI.' : 'Teil A kannst du hier ändern (danach neuen Zugangslink schicken). Einen Widerruf trägst du unten unter „Einwilligung widerrufen“ ein.'));
+      h('p', { class: 'hint' }, isNew ? 'Ohne beide Einwilligungen bitte kein Kind anlegen. Du dokumentierst dann wie bisher, ohne App und ohne KI.' : 'Beide Einwilligungen sind festgehalten und lassen sich hier nicht abwählen. Ändern geht nur über einen Widerruf – den trägst du unten unter „Einwilligung widerrufen“ ein.'));
     var err = h('p', { class: 'err' }), linkOut = h('div');
     var form = card(h('h2', null, isNew ? 'Neues Kind auf Platz ' + sl.slot : 'Daten des Kindes'),
       h('p', { class: 'hint' }, 'Bis die Datenschutzfragen geklärt sind, bitte nur fiktive Testdaten verwenden.'),
