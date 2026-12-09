@@ -728,7 +728,7 @@ canvas.qr{width:min(86vw,420px);height:auto;image-rendering:pixelated;background
     dNew: ['Ein neues Fragenpaket zu deinem Kind beginnen.', 'Fillo një paketë të re pyetjesh për fëmijën tënd.', 'Start a new set of questions about your child.', 'Comece um novo pacote de perguntas sobre seu filho.', 'Rozpocznij nowy zestaw pytań o twoje dziecko.'],
     dCont: ['Ein angefangenes Fragenpaket weiter beantworten.', 'Vazhdo një paketë pyetjesh që e ke filluar.', 'Keep answering a set you already started.', 'Continue um pacote que você já começou.', 'Kontynuuj rozpoczęty zestaw pytań.'],
     dMem: ['Ein Moment, den ihr nicht vergessen wollt.', 'Një moment që nuk doni ta harroni.', 'A moment you don’t want to forget.', 'Um momento que vocês não querem esquecer.', 'Chwila, której nie chcecie zapomnieć.'],
-    dQuote: ['Lustige oder besondere Sätze deines Kindes.', 'Fjali qesharake ose të veçanta të fëmijës tënd.', 'Funny or special things your child said.', 'Frases engraçadas ou especiais do seu filho.', 'Zabawne lub wyjątkowe zdania twojego dziecka.'],
+    dQuote: ['Lustige Wörter, Aussprachen und Sätze deines Kindes.', 'Fjalë, shqiptime dhe fjali qesharake të fëmijës tënd.', 'Funny words, pronunciations and sayings of your child.', 'Palavras, pronúncias e frases engraçadas do seu filho.', 'Zabawne słowa, wymowa i zdania twojego dziecka.'],
     dMsg: ['Etwas, das du der Kindertagespflege mitteilen möchtest.', 'Diçka që dëshiron t’i tregosh kujdesit ditor.', 'Something you would like to tell the childcare.', 'Algo que você quer contar à creche domiciliar.', 'Coś, co chcesz przekazać opiece dziennej.'],
     likeTile: ['Wie gefällt es {name} bei uns?', 'Si i pëlqen {name} te ne?', 'How does {name} like it here?', 'Como {name} está se sentindo aqui?', 'Jak {name} czuje się u nas?'],
     dLike: ['Was dein Kind zu Hause von der Kindertagespflege erzählt.', 'Çfarë tregon fëmija yt në shtëpi për kujdesin ditor.', 'What your child tells you at home about childcare.', 'O que seu filho conta em casa sobre a creche domiciliar.', 'Co twoje dziecko opowiada w domu o opiece dziennej.'],
@@ -869,7 +869,7 @@ canvas.qr{width:min(86vw,420px);height:auto;image-rendering:pixelated;background
     lastPrefs: ['Zuletzt eingetragen am {d}', 'Shënuar së fundmi më {d}', 'Last entered on {d}', 'Anotado por último em {d}', 'Ostatnio wpisane {d}'],
 
     // ---------- Freitexte ----------
-    quoteIntro: ['Hat dein Kind in letzter Zeit etwas besonders Lustiges, Schönes oder Überraschendes gesagt?', 'A ka thënë fëmija yt kohët e fundit diçka shumë qesharake, të bukur ose befasuese?', 'Has your child said something especially funny, lovely or surprising lately?', 'A criança disse recentemente algo muito engraçado, bonito ou surpreendente?', 'Czy twoje dziecko powiedziało ostatnio coś szczególnie zabawnego, pięknego lub zaskakującego?'],
+    quoteIntro: ['Hat dein Kind in letzter Zeit etwas besonders Lustiges, Schönes oder Überraschendes gesagt? Das kann auch ein erfundenes Wort sein, eine lustige Aussprache oder ein ganzer Satz.', 'A ka thënë fëmija yt kohët e fundit diçka shumë qesharake, të bukur ose befasuese? Mund të jetë edhe një fjalë e shpikur, një shqiptim qesharak ose një fjali e tërë.', 'Has your child said something especially funny, lovely or surprising lately? It can also be a made-up word, a funny pronunciation or a whole sentence.', 'A criança disse recentemente algo muito engraçado, bonito ou surpreendente? Pode ser também uma palavra inventada, uma pronúncia engraçada ou uma frase inteira.', 'Czy twoje dziecko powiedziało ostatnio coś szczególnie zabawnego, pięknego lub zaskakującego? Może to być też wymyślone słowo, zabawna wymowa albo całe zdanie.'],
     quoteEx: ['Beispiel: „Papa, mach bitte den Regen aus.“', 'Shembull: „Babi, të lutem fike shiun.“', 'Example: “Daddy, please switch off the rain.”', 'Exemplo: “Papai, desliga a chuva, por favor.”', 'Przykład: „Tato, wyłącz proszę deszcz.”'],
     quoteText: ['Was hat dein Kind gesagt? (gern genau so, wie es klang – in jeder Sprache)', 'Çfarë tha fëmija? (mundësisht ashtu siç tingëlloi – në çdo gjuhë)', 'What did your child say? (exactly as it sounded – in any language)', 'O que a criança disse? (do jeitinho que falou – em qualquer língua)', 'Co powiedziało dziecko? (najlepiej dokładnie tak, jak brzmiało – w dowolnym języku)'],
     situation: ['In welcher Situation? (freiwillig)', 'Në çfarë situate? (vullnetare)', 'In what situation? (optional)', 'Em que situação? (opcional)', 'W jakiej sytuacji? (dobrowolne)'],
@@ -1481,7 +1481,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function () {
   'use strict';
   var KS = window.KS, CAT = window.KS_CATALOG, I = window.KS_I18N;
-  var APP_VERSION = '0.20.0';
+  var APP_VERSION = '0.20.1';
   var root = document.getElementById('app');
   var S = { mode: null, P: null, F: null, view: null };
 
