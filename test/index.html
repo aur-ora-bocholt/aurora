@@ -1488,7 +1488,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function () {
   'use strict';
   var KS = window.KS, CAT = window.KS_CATALOG, I = window.KS_I18N;
-  var APP_VERSION = '0.21.2';
+  var APP_VERSION = '0.21.3';
   var root = document.getElementById('app');
   var S = { mode: null, P: null, F: null, view: null };
 
@@ -2361,8 +2361,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           await staffSave(); show(viewDash);
         }, 'primary big'),
         h('details', null, h('summary', null, 'Sicherung wiederherstellen'), h('p', { class: 'hint' }, 'Neues Gerät? Statt neu einzurichten kannst du hier deine Sicherungsdatei einlesen (Passwort der Sicherung nötig).'),
-          btn('Sicherungsdatei wählen', function () { readFile('.ksbackup,.json,application/json', function (txt) { restoreBackupFile(txt); }); }))),
-        h('p', { class: 'center small' }, h('a', { href: '#', onclick: function (e) { e.preventDefault(); show(viewSetup, ['']); } }, 'Zur Familien-App')));
+          btn('Sicherungsdatei wählen', function () { readFile('.ksbackup,.json,application/json', function (txt) { restoreBackupFile(txt); }); }))));
     }
     var go = guard(async function () {
       err.textContent = 'Einen Moment …';
@@ -2375,8 +2374,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
     return h('main', { class: 'wrap staff' }, landing, card(h('h2', null, 'Anmelden'), field('Passwort', pw), err, h('button', { type: 'button', class: 'btn primary big', onclick: go }, 'Öffnen'),
       h('details', null, h('summary', null, 'Nur im Notfall: Daten aus einer Sicherung zurückholen'), h('p', { class: 'hint' }, 'Brauchst du nur, wenn deine Daten weg sind – zum Beispiel bei einem neuen Handy oder wenn das App-Symbol gelöscht wurde. Du wählst deine Sicherungsdatei (z. B. aus Google Drive) und gibst das Passwort ein, das du beim Erstellen der Sicherung hattest. Achtung: Alles, was gerade auf diesem Gerät gespeichert ist, wird dabei durch den Stand der Sicherung ersetzt.'),
-        btn('Sicherungsdatei wählen', function () { readFile('.ksbackup,.json,application/json', function (txt) { restoreBackupFile(txt); }); }))),
-      h('p', { class: 'center small' }, h('a', { href: '#', onclick: function (e) { e.preventDefault(); show(viewSetup, ['']); } }, 'Zur Familien-App')));
+        btn('Sicherungsdatei wählen', function () { readFile('.ksbackup,.json,application/json', function (txt) { restoreBackupFile(txt); }); }))));
   }
   function restoreBackupFile(txt) {
     var box; try { box = JSON.parse(txt); } catch (e) { return toast('Datei ist keine gültige Sicherung.'); }
