@@ -97,6 +97,25 @@ a { color: var(--primary); }
 .hero span:last-child { opacity: .9; }
 .hero .badge { background: #fff; color: var(--primary); }
 .hero:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.hsec { padding: 16px; border-radius: 22px; }
+.hsec h2 { margin-top: 0; }
+.c-time { background: linear-gradient(135deg, #f3f1f9, #ebe7f6); }
+.c-time .tile { background: #fff; border-color: #d9d3ee; }
+.c-time .secicon { background: #fff; }
+.c-obs { background: #f1f7e6; }
+.c-obs .tile { background: #fff; border-color: #cfe3a8; }
+.c-obs .secicon { background: var(--lime); }
+.c-mem { background: #fdf2e7; }
+.c-mem .tile { background: #fff; border-color: #f3cfa6; }
+.c-mem .secicon { background: #f6b27a; }
+.c-man { background: #e9f3ef; }
+.c-man .tile { background: #fff; border-color: #bcd9cd; }
+.c-man .secicon { background: #9cc9b8; }
+.c-help { background: #eef1f6; }
+.c-help .secicon { background: #c9d3e3; }
+.c-help .btn.pill { background: #fff; border-color: var(--navy); color: var(--navy); }
+.tile .ticon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: var(--soft); }
+.c-obs .tile .ticon { background: #eaf4d9; } .c-mem .tile .ticon { background: #fde6d0; } .c-man .tile .ticon { background: #dcefe7; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn.pill { border-radius: 999px; min-height: 44px; padding: 8px 16px; font-size: .95rem; }
 .ticon { font-size: 1.6rem; }
@@ -711,6 +730,11 @@ canvas.qr{width:min(86vw,420px);height:auto;image-rendering:pixelated;background
     dMem: ['Ein Moment, den ihr nicht vergessen wollt.', 'Një moment që nuk doni ta harroni.', 'A moment you don’t want to forget.', 'Um momento que vocês não querem esquecer.', 'Chwila, której nie chcecie zapomnieć.'],
     dQuote: ['Lustige oder besondere Sätze deines Kindes.', 'Fjali qesharake ose të veçanta të fëmijës tënd.', 'Funny or special things your child said.', 'Frases engraçadas ou especiais do seu filho.', 'Zabawne lub wyjątkowe zdania twojego dziecka.'],
     dMsg: ['Etwas, das du der Kindertagespflege mitteilen möchtest.', 'Diçka që dëshiron t’i tregosh kujdesit ditor.', 'Something you would like to tell the childcare.', 'Algo que você quer contar à creche domiciliar.', 'Coś, co chcesz przekazać opiece dziennej.'],
+    likeTile: ['Wie gefällt es {name} bei uns?', 'Si i pëlqen {name} te ne?', 'How does {name} like it here?', 'Como {name} está se sentindo aqui?', 'Jak {name} czuje się u nas?'],
+    dLike: ['Was dein Kind zu Hause von der Kindertagespflege erzählt.', 'Çfarë tregon fëmija yt në shtëpi për kujdesin ditor.', 'What your child tells you at home about childcare.', 'O que seu filho conta em casa sobre a creche domiciliar.', 'Co twoje dziecko opowiada w domu o opiece dziennej.'],
+    likeIntro: ['Was erzählt {name} zu Hause von der Kindertagespflege? Worauf freut sich dein Kind, wovon schwärmt es? Diese kleinen Geschichten können als Erinnerung auf einer Monatsseite der Bildungsdokumentation oder im Abschiedsbrief erscheinen.', 'Çfarë tregon {name} në shtëpi për kujdesin ditor? Për çfarë gëzohet fëmija yt, për çfarë flet me entuziazëm? Këto histori të vogla mund të shfaqen si kujtim në një faqe mujore të dokumentimit ose në letrën e lamtumirës.', 'What does {name} tell you at home about childcare? What does your child look forward to, what do they rave about? These little stories may appear as a memory on a monthly page of the learning record or in the farewell letter.', 'O que {name} conta em casa sobre a creche domiciliar? Pelo que seu filho espera ansioso, do que fala com entusiasmo? Essas pequenas histórias podem aparecer como lembrança numa página mensal da documentação ou na carta de despedida.', 'Co {name} opowiada w domu o opiece dziennej? Na co twoje dziecko się cieszy, o czym opowiada z zachwytem? Te małe historie mogą pojawić się jako wspomnienie na stronie miesięcznej dokumentacji lub w liście pożegnalnym.'],
+    likeEx: ['Zum Beispiel: „Jeden Morgen fragt sie, ob heute Kindertagespflege ist.“ – „Er singt zu Hause das Aufräumlied.“', 'Për shembull: „Çdo mëngjes pyet nëse sot ka kujdes ditor.“ – „Në shtëpi këndon këngën e rregullimit.“', 'For example: “Every morning she asks if today is a childcare day.” – “He sings the tidy-up song at home.”', 'Por exemplo: “Toda manhã ela pergunta se hoje tem creche.” – “Ele canta em casa a música de arrumar.”', 'Na przykład: „Każdego ranka pyta, czy dziś jest opieka dzienna.” – „W domu śpiewa piosenkę o sprzątaniu.”'],
+    msgEx: ['Zum Beispiel: ein neues Wort oder etwas, das dein Kind zum ersten Mal gemacht hat; was es gerade zu Hause beschäftigt (neues Geschwisterchen, Umzug, Urlaub); eine Frage oder ein Wunsch zur Bildungsdokumentation. Für Dringendes oder Organisatorisches (Krankmeldung, Abholzeiten) bitte wie gewohnt WhatsApp oder Telefon nutzen.', 'Për shembull: një fjalë e re ose diçka që fëmija yt e bëri për herë të parë; çfarë e preokupon tani në shtëpi (vëlla/motër e re, transferim, pushime); një pyetje ose dëshirë për dokumentimin. Për gjëra urgjente ose organizative (sëmundje, orare marrjeje) përdor si zakonisht WhatsApp ose telefonin.', 'For example: a new word or something your child did for the first time; what is on their mind at home (new sibling, moving, holiday); a question or wish about the learning record. For anything urgent or organisational (sick days, pick-up times) please use WhatsApp or the phone as usual.', 'Por exemplo: uma palavra nova ou algo que seu filho fez pela primeira vez; o que o ocupa em casa (irmãozinho novo, mudança, férias); uma pergunta ou desejo sobre a documentação. Para assuntos urgentes ou organizacionais (doença, horários de buscar) use como sempre o WhatsApp ou o telefone.', 'Na przykład: nowe słowo albo coś, co twoje dziecko zrobiło po raz pierwszy; co je teraz zajmuje w domu (nowe rodzeństwo, przeprowadzka, urlop); pytanie lub życzenie dotyczące dokumentacji. W sprawach pilnych lub organizacyjnych (choroba, godziny odbioru) prosimy jak zwykle o WhatsApp lub telefon.'],
     dRead: ['Was in der Kindertagespflege Aur•ora bei deinem Kind beobachtet wurde.', 'Çfarë është vëzhguar te fëmija yt në kujdesin ditor Aur•ora.', 'What was observed about your child at Aur•ora childcare.', 'O que foi observado sobre seu filho na Aur•ora Kindertagespflege.', 'Co zaobserwowano u twojego dziecka w opiece dziennej Aur•ora.'],
     dMake: ['Deine Einträge sichern und an die Kindertagespflege schicken.', 'Ruaj shënimet e tua dhe dërgoji te kujdesi ditor.', 'Save your entries and send them to the childcare.', 'Salve suas anotações e envie para a creche domiciliar.', 'Zapisz swoje wpisy i wyślij je do opieki dziennej.'],
     dMy: ['Alles ansehen, was du eingetragen hast, und Fehler korrigieren.', 'Shiko gjithçka që ke shënuar dhe korrigjo gabimet.', 'See everything you have entered and fix mistakes.', 'Veja tudo o que você anotou e corrija erros.', 'Zobacz wszystko, co wpisałeś/-aś, i popraw błędy.'],
@@ -869,6 +893,7 @@ canvas.qr{width:min(86vw,420px);height:auto;image-rendering:pixelated;background
     correctionNote: ['Korrektur – die frühere Angabe bleibt mit Datum nachvollziehbar.', 'Korrigjim – shënimi i mëparshëm mbetet i dukshëm me datë.', 'Correction – the earlier entry stays traceable with its date.', 'Correção – a anotação anterior continua registrada com a data.', 'Poprawka – wcześniejszy wpis pozostaje widoczny z datą.'],
     kind_ans: ['Antwort', 'Përgjigje', 'Answer', 'Resposta', 'Odpowiedź'],
     kind_mem: ['Erinnerung', 'Kujtim', 'Memory', 'Lembrança', 'Wspomnienie'],
+    kind_lk: ['Wie es meinem Kind gefällt', 'Si i pëlqen fëmijës tim', 'How my child likes it', 'Como meu filho se sente', 'Jak podoba się mojemu dziecku'],
     kind_quote: ['Aus dem Kindermund', 'Nga goja e fëmijës', 'Child’s saying', 'Da boca da criança', 'Z ust dziecka'],
     kind_msg: ['Mitteilung an mich', 'Mesazh për mua', 'Message to me', 'Mensagem para mim', 'Wiadomość do mnie'],
     kind_pref: ['Vorlieben', 'Preferencat', 'Favourites', 'Preferências', 'Ulubione'],
@@ -1456,7 +1481,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function () {
   'use strict';
   var KS = window.KS, CAT = window.KS_CATALOG, I = window.KS_I18N;
-  var APP_VERSION = '0.19.3';
+  var APP_VERSION = '0.20.0';
   var root = document.getElementById('app');
   var S = { mode: null, P: null, F: null, view: null };
 
@@ -1720,36 +1745,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var P = S.P, book = parentBook();
     var unsaved = Object.keys(book.draft).length;
     var careCount = entries(book, function (r) { return r.s === 'F' && r.rel && r.k !== 'pk'; }).length;
-    var tiles = h('div', { class: 'tiles' },
+    var tiles = h('div', { class: 'tiles duo' },
       tile('✍️', tt('t1'), tt('t1d'), function () { show(viewText, ['mem']); }),
       tile('🧩', tt('t2'), tt('t2d'), function () { startSession(true); }),
       tile('📚', tt('t3'), tt('t3d'), function () { startSession(false); }, 'wide'));
-    function sec(icon, title, body) { return h('section', { class: 'hsec' }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, icon), title), body); }
+    function sec(icon, title, body, cls) { return h('section', { class: 'hsec ' + (cls || '') }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, icon), title), body); }
     return parentFrame(null, h('div', null,
       h('p', { class: 'lead' }, tt('hello'), ' ', tt('appSub')),
       a2hsCard(), remindBox(),
       autoOn() && (unsentCount() || (book.outbox || []).length) ? sendBox() : null,
       unsaved && !autoOn() ? (function () { var out = h('div'); return h('div', { class: 'card inner notice' }, h('p', null, tt('unsaved', { n: unsaved })),
         h('div', { class: 'row' }, copyCodeBtn(out, 'primary')), out); })() : null,
-      h('h2', null, tt('timeQ')), tiles, h('p', { class: 'hint' }, tt('timeNote')),
+      h('section', { class: 'hsec c-time' }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, '⏱️'), tt('timeQ')), tiles), h('p', { class: 'hint' }, tt('timeNote')),
       h('section', { class: 'codecard' }, h('h2', null, h('span', { class: 'secicon', 'aria-hidden': 'true' }, '🔑'), tt('secCode')), h('p', null, tt('secCodeD')),
         btn(tt('enterCode'), function () { show(viewEnterCode); }, 'primary')),
       h('button', { type: 'button', class: 'hero', onclick: guard(function () { show(viewCare); }) },
         h('span', { class: 'ticon', 'aria-hidden': 'true' }, '📖'), h('strong', null, tt('readCare'), careCount ? h('span', { class: 'badge' }, careCount) : null), h('span', null, tt('dRead'))),
       sec('🔎', tt('secObs'), h('div', { class: 'tiles duo' },
         tile('🌱', tt('newObs'), tt('dNew'), function () { startSession(false); }),
-        tile('↪️', tt('contObs'), tt('dCont'), continueSession))),
+        tile('↪️', tt('contObs'), tt('dCont'), continueSession)), 'c-obs'),
       sec('💛', tt('secMem'), h('div', { class: 'tiles duo' },
-        tile('⭐', tt('memory'), tt('dMem'), function () { show(viewText, ['mem']); }, 'wide'),
+        tile('⭐', tt('memory'), tt('dMem'), function () { show(viewText, ['mem']); }),
         tile('💬', tt('quote'), tt('dQuote'), function () { show(viewText, ['quote']); }),
-        tile('✉️', tt('message'), tt('dMsg'), function () { show(viewText, ['msg']); }))),
+        tile('😊', tt('likeTile', { name: S.P.cfg.name }), tt('dLike'), function () { show(viewText, ['lk']); }),
+        tile('✉️', tt('message'), tt('dMsg'), function () { show(viewText, ['msg']); })), 'c-mem'),
       sec('🗂️', tt('secManage'), h('div', { class: 'tiles duo' },
         tile('📋', tt('makeCode'), tt('dMake'), function () { show(viewMakeCode, [false]); }, unsaved ? 'attention' : ''),
-        tile('✏️', tt('myEntries'), tt('dMy'), function () { show(viewMyEntries); }))),
+        tile('✏️', tt('myEntries'), tt('dMy'), function () { show(viewMyEntries); })), 'c-man'),
       sec('❓', tt('secHelp'), h('div', { class: 'pills' },
         btn(tt('howTo'), function () { show(viewHow); }, 'pill'),
         btn(tt('privacy'), function () { show(viewPrivacy); }, 'pill'),
-        btn(tt('deviceData'), function () { show(viewDevice); }, 'pill'))),
+        btn(tt('deviceData'), function () { show(viewDevice); }, 'pill')), 'c-help'),
       h('p', { class: 'motto' }, tt('motto'))), { noBack: true });
   }
   /* Home-Bildschirm: Safari löscht Website-Daten nach 7 Tagen ohne Nutzung, außer bei Apps auf dem Home-Bildschirm. */
@@ -1973,11 +1999,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }, 'primary big')), intPkgId ? { back: function () { show(viewPkgList, [false]); }, backLabel: tt('back') } : null);
   }
   function viewText(kind) {
-    var title = kind === 'mem' ? tt('memTitle') : kind === 'quote' ? tt('quote') : tt('message');
+    var title = kind === 'mem' ? tt('memTitle') : kind === 'quote' ? tt('quote') : kind === 'lk' ? tt('likeTile', { name: S.P.cfg.name }) : tt('message');
     var tx = h('textarea', { rows: kind === 'quote' ? 3 : 7, 'data-focus': true }), sit = h('input', { type: 'text' });
     var dIn = h('input', { type: 'date', max: today(), value: today() }), err = h('p', { class: 'err' });
     return parentFrame(title, card(
-      kind === 'mem' ? h('p', null, tt('memIntro')) : kind === 'quote' ? [h('p', null, tt('quoteIntro')), h('p', { class: 'hint' }, tt('quoteEx'))] : h('p', null, tt('msgIntro')),
+      kind === 'mem' ? h('p', null, tt('memIntro')) : kind === 'quote' ? [h('p', null, tt('quoteIntro')), h('p', { class: 'hint' }, tt('quoteEx'))]
+        : kind === 'lk' ? [h('p', null, tt('likeIntro', { name: S.P.cfg.name })), h('p', { class: 'hint' }, tt('likeEx'))] : [h('p', null, tt('msgIntro')), h('p', { class: 'hint' }, tt('msgEx'))],
       kind === 'quote' ? field(tt('quoteText'), tx) : tx,
       kind === 'quote' ? field(tt('situation'), sit) : null,
       kind !== 'msg' ? field(tt('obsDate'), dIn) : null,
@@ -2484,7 +2511,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   /* --- Einträge prüfen, freigeben, korrigieren --- */
-  var KIND_DE = { ans: 'Antwort', pref: 'Vorlieben/Interessen', quote: 'Aus dem Kindermund', mem: 'Erinnerung', msg: 'Persönliche Mitteilung', obs: 'Beobachtung', rv: 'Monatsrückblick', tr: 'Übersetzung (Fachkraft)' };
+  var KIND_DE = { ans: 'Antwort', pref: 'Vorlieben/Interessen', quote: 'Aus dem Kindermund', mem: 'Erinnerung', lk: 'Wie es dem Kind gefällt (für Monatsseite/Abschiedsbrief)', msg: 'Persönliche Mitteilung', obs: 'Beobachtung', rv: 'Monatsrückblick', tr: 'Übersetzung (Fachkraft)' };
   function tabEntries(i, filter) {
     var sl = slotObj(i); filter = filter || S.F.filter || 'all'; S.F.filter = filter;
     var trs = {}; entries(sl, function (r) { return r.k === 'tr'; }).forEach(function (e) { trs[e.cur.ref] = e.cur; });
@@ -2763,7 +2790,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var E = all.filter(function (e) { return e.cur.s === 'E'; }), F = all.filter(function (e) { return e.cur.s === 'F'; });
     var body = '=== BEOBACHTUNGSDATEN ===\nKind: ' + who + '\nBetreuungsplatz: ' + sl.slot + '\nExportiert am: ' + today() + '\nFragenkatalog-Version: ' + CAT.version + ' (vorläufig, fachlich ungeprüft)\nUmfang: ' + (opts.all ? 'alle Einträge' : 'nur neue oder korrigierte Einträge seit der letzten Übernahme') + '\nHinweis: „Nein, noch nicht beobachtet“ bedeutet nur, dass die Person es bisher nicht gesehen hat. Abweichende Beobachtungen von Eltern und Kindertagespflege bleiben beide bestehen.\n' +
       sect('A) Elternbeobachtungen: Fragebogen', E.filter(function (e) { return e.cur.k === 'ans'; })) +
-      sect('B) Elternbeobachtungen: Erinnerungen und Aus dem Kindermund', E.filter(function (e) { return e.cur.k === 'mem' || e.cur.k === 'quote'; })) +
+      sect('B) Elternbeobachtungen: Erinnerungen, Aus dem Kindermund und „Wie es dem Kind gefällt“', E.filter(function (e) { return e.cur.k === 'mem' || e.cur.k === 'quote' || e.cur.k === 'lk'; })) +
       sect('C) Vorlieben und Interessen (datierte Momentaufnahmen)', all.filter(function (e) { return e.cur.k === 'pref'; })) +
       sect('D) Pädagogische Eigenbeobachtungen', F.filter(function (e) { return e.cur.k !== 'pref' && e.cur.k !== 'rv'; })) +
       sect('E) Monatsrückblicke', F.filter(function (e) { return e.cur.k === 'rv'; })) +
